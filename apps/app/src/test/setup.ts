@@ -1,8 +1,11 @@
 import 'fake-indexeddb/auto'
 import '@testing-library/jest-dom/vitest'
-import { cleanup } from '@testing-library/react'
+import { cleanup, configure } from '@testing-library/react'
 import { afterEach, beforeEach } from 'vitest'
 import { resetDb } from './db'
+
+// findBy/waitFor esperam até 3 s (padrão 1 s): as telas carregam sob demanda e leem o IndexedDB.
+configure({ asyncUtilTimeout: 3000 })
 
 // O jsdom não implementa estas APIs, que os componentes Radix e o dnd-kit usam.
 class ResizeObserverStub {
