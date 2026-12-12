@@ -53,7 +53,7 @@ Como ficou:
 - [x] Landing, download com a release mais recente (ISR) e changelog a partir do `CHANGELOG.md`
 - [x] Site bilíngue (`/pt-BR` e `/en`)
 - [x] `generateMetadata` com idiomas alternativos
-- [ ] Imagens OG com `next/og`
+- [x] Imagens OG com `next/og`
 - [ ] Deploy `standalone` na VPS, atrás do Caddy; o app web em `/app` (depende da VPS da V1)
 
 Como ficou:
@@ -64,6 +64,7 @@ Como ficou:
 - Novidades renderiza o `CHANGELOG.md` da raiz no build (só em português; a versão em inglês avisa).
 - `packages/ui/theme.css` tem o tema "Carmim" (tokens, modo escuro, fontes e estilos base). O app importa o mesmo arquivo e o CSS gerado ficou idêntico byte a byte. O site segue o tema do sistema.
 - O link "Abrir o app" aponta para `/app/` (ou `NEXT_PUBLIC_APP_URL`), que só existe depois do deploy na VPS.
+- Imagem de compartilhamento (`opengraph-image.tsx`) por idioma: nome, título e o screenshot do quadro, com a Nunito em woff guardada em `apps/site/assets/fonts` (licença OFL), porque o pacote `standalone` não leva o `node_modules` do site. A imagem é gerada na primeira visita e fica em cache. Em produção, `SITE_URL` precisa ter o domínio público, que entra no endereço absoluto da imagem.
 - `apps/site/e2e`: redirecionamento por idioma, troca de idioma, baixar e novidades, e axe (WCAG A e AA) nos dois temas. O axe pegou um quadro com cor de card creme no tema escuro, já corrigido.
 
 ### N3: Comunidade

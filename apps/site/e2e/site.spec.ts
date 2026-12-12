@@ -30,6 +30,15 @@ test('baixar mostra a versão ou o aviso, e as novidades vêm do CHANGELOG', asy
   await expect(page.getByRole('heading', { level: 2 }).first()).toHaveText(/^\[\d+\.\d+\.\d+\]/)
 })
 
+test('imagem de compartilhamento por idioma', async ({ page, request }) => {
+  await page.goto('/en')
+  const og = await page.locator('meta[property="og:image"]').getAttribute('content')
+  expect(og).toContain('/en/opengraph-image')
+  const response = await request.get(new URL(og!).pathname + new URL(og!).search)
+  expect(response.status()).toBe(200)
+  expect(response.headers()['content-type']).toBe('image/png')
+})
+
 for (const colorScheme of ['light', 'dark'] as const) {
   test.describe(`tema ${colorScheme}`, () => {
     test.use({ colorScheme })
