@@ -1,6 +1,6 @@
 import type { IndexableType, Table } from 'dexie'
 import { db } from '@/data/db'
-import type { Data, Entity } from '@/data/types'
+import type { Data, Entity } from '@devstack/core/types'
 import { newId, nowIso } from '@/lib/ids'
 
 /** Acrescenta os campos de controle a um registro novo. */

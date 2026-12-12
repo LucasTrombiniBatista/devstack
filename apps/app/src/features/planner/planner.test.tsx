@@ -13,7 +13,7 @@ import {
   sessionsRepo,
 } from '@/data/repos'
 import { ensureSeed } from '@/data/seed'
-import { localDate } from '@/lib/format'
+import { localDate } from '@devstack/core/format'
 import { TEST_LABELS } from '@/test/db'
 import { daySummary, moveBlock, pendingBlocks, planCard, pushPending, resizeBlock } from './actions'
 import { addDays, defaultDuration, weekDays } from './time'

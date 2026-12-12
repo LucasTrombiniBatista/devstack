@@ -1,4 +1,4 @@
-import type { PomodoroConfig } from '@/data/types'
+import type { PomodoroConfig } from '@devstack/core/types'
 
 /**
  * Regras do timer como funções puras. O estado guarda instantes (não segundos restantes),

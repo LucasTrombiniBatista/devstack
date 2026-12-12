@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import type { Destaque, Fundo } from '@/app/appearance'
+import type { Destaque, Fundo } from '@devstack/core/appearance'
 
 export type Theme = 'light' | 'dark' | 'system'
 export type Density = 'comfortable' | 'compact'

@@ -1,6 +1,6 @@
-import type { CardTipo } from '@/data/types'
-import { isUrl } from '@/lib/format'
-import { fallbackTitle, platformFromUrl, tipoFromUrl } from '@/features/capture/url'
+import type { CardTipo } from './types'
+import { isUrl } from './format'
+import { fallbackTitle, platformFromUrl, tipoFromUrl } from './url'
 
 /**
  * Leitor do formato de importação do DevStack.md, seção 13:

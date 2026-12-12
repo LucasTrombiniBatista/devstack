@@ -1,8 +1,8 @@
 import { boardsRepo, cardsRepo, columnsRepo } from '@/data/repos'
-import type { Card } from '@/data/types'
-import { isUrl } from '@/lib/format'
+import type { Card } from '@devstack/core/types'
+import { isUrl } from '@devstack/core/format'
 import { getMetadataProvider } from './metadata'
-import { fallbackTitle, platformFromUrl, tipoFromUrl } from './url'
+import { fallbackTitle, platformFromUrl, tipoFromUrl } from '@devstack/core/url'
 
 type Target = { boardId: string; columnId: string; trackId?: string | null }
 

@@ -7,7 +7,7 @@ import {
   sessionsRepo,
   tracksRepo,
 } from '@/data/repos'
-import type { Board, Card, Column, Track } from '@/data/types'
+import type { Board, Card, Column, Track } from '@devstack/core/types'
 
 export type ChecklistCount = { done: number; total: number }
 

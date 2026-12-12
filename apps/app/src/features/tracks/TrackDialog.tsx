@@ -12,7 +12,7 @@ import {
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { tracksRepo } from '@/data/repos'
-import type { Track } from '@/data/types'
+import type { Track } from '@devstack/core/types'
 import { useBoardView } from '@/features/board/filters'
 import { cn } from '@/lib/utils'
 import { TRACK_COLORS } from './colors'

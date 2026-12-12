@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import { APP_NAME } from '@/lib/constants'
+import { APP_NAME } from '@devstack/core/constants'
 import { announce } from './notify'
 import { timer, useTimer } from './store'
 import { useClock } from './useClock'

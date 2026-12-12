@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Textarea } from '@/components/ui/textarea'
 import { cardsRepo } from '@/data/repos'
-import type { Card } from '@/data/types'
+import type { Card } from '@devstack/core/types'
 import { cn } from '@/lib/utils'
 import { useDraft } from './useDraft'
 

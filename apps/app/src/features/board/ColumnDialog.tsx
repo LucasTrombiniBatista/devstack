@@ -12,7 +12,7 @@ import {
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { columnsRepo } from '@/data/repos'
-import type { Column } from '@/data/types'
+import type { Column } from '@devstack/core/types'
 
 type Props = {
   boardId: string

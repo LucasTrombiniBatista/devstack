@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { formatDuration } from '@/lib/format'
+import { formatDuration } from '@devstack/core/format'
 import type { DaySummary } from './actions'
 
 /** "Falta 1h10", "Faltam 2 cards" ou "Meta batida". */

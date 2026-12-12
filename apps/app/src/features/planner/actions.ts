@@ -1,7 +1,7 @@
 import { cardsRepo, columnsRepo, dailyGoalsRepo, planBlocksRepo, sessionsRepo } from '@/data/repos'
-import type { Card, PlanBlock } from '@/data/types'
+import type { Card, PlanBlock } from '@devstack/core/types'
 import { repeatDays, weekdayOf } from '@/data/recurrence'
-import { localDate } from '@/lib/format'
+import { localDate } from '@devstack/core/format'
 import {
   addDays,
   blockMin,

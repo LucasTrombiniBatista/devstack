@@ -8,7 +8,7 @@ import {
   isHex,
   resolveAppearance,
   type Destaque,
-} from '@/app/appearance'
+} from '@devstack/core/appearance'
 import { isDark } from '@/app/apply-settings'
 import { LANGUAGES, useSettings } from '@/app/settings-store'
 import { SegmentedControl } from '@/components/SegmentedControl'

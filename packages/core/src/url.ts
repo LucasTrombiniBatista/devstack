@@ -1,4 +1,4 @@
-import type { CardTipo } from '@/data/types'
+import type { CardTipo } from './types'
 
 /** Plataformas reconhecidas pelo domínio do link. */
 const PLATFORMS: [RegExp, string][] = [

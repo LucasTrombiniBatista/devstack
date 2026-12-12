@@ -1,6 +1,6 @@
-import type { Card, DailyGoal, Session, Track } from '@/data/types'
-import { DEFAULT_GOAL } from '@/data/repos'
-import { localDate, weekBounds } from '@/lib/format'
+import type { Card, DailyGoal, Session, Track } from './types'
+import { DEFAULT_GOAL } from './types'
+import { localDate, weekBounds } from './format'
 
 export type LobbyInput = {
   sessions: Session[]

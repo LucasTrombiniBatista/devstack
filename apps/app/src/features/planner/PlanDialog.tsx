@@ -12,7 +12,7 @@ import {
 import { Label } from '@/components/ui/label'
 import { planBlocksRepo } from '@/data/repos'
 import { repeatDays, weekdayOf } from '@/data/recurrence'
-import type { Card, PlanBlock } from '@/data/types'
+import type { Card, PlanBlock } from '@devstack/core/types'
 import { useUi } from '@/app/ui-store'
 import { cn } from '@/lib/utils'
 import { planCard } from './actions'

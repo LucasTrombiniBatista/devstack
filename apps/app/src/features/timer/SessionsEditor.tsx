@@ -5,9 +5,9 @@ import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { sessionsRepo } from '@/data/repos'
-import type { Session } from '@/data/types'
+import type { Session } from '@devstack/core/types'
 import { useDraft } from '@/features/card/useDraft'
-import { formatDuration, localDate, withLocalDate } from '@/lib/format'
+import { formatDuration, localDate, withLocalDate } from '@devstack/core/format'
 
 function parseMinutes(text: string): number | null {
   const value = Math.round(Number.parseFloat(text.replace(',', '.')))

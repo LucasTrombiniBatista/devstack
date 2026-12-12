@@ -1,4 +1,4 @@
-import { localDate, weekBounds } from '@/lib/format'
+import { localDate, weekBounds } from '@devstack/core/format'
 
 /** A grade da semana vai das 7h às 23h, em fatias de 30 minutos. */
 export const DAY_START = 7 * 60

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { formatWeekRange, isoWeek } from '@/lib/format'
+import { formatWeekRange, isoWeek } from '@devstack/core/format'
 import { BoardToolbar } from './BoardToolbar'
 import { BoardView } from './BoardView'
 import { hasAnyFilter, useBoardView } from './filters'

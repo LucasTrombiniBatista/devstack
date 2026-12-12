@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Slider } from '@/components/ui/slider'
 import { cardsRepo } from '@/data/repos'
-import type { Card, ChecklistItem } from '@/data/types'
+import type { Card, ChecklistItem } from '@devstack/core/types'
 import { cardProgress } from './progress'
 
 /** Progresso do card: a checklist manda quando existe; sem ela, a pessoa ajusta a porcentagem. */

@@ -1,4 +1,9 @@
-import { APPEARANCE_TOKENS, resolveAppearance, type Destaque, type Fundo } from '@/app/appearance'
+import {
+  APPEARANCE_TOKENS,
+  resolveAppearance,
+  type Destaque,
+  type Fundo,
+} from '@devstack/core/appearance'
 import i18n from '@/app/i18n'
 import { useSettings, type Density, type Language, type Theme } from '@/app/settings-store'
 

@@ -8,7 +8,7 @@ import type {
   PlanBlock,
   Session,
   Track,
-} from '@/data/types'
+} from '@devstack/core/types'
 import { byOrdem, ordemAtEnd, ordemAtIndex } from '@/lib/order'
 import { bump, createRepo } from './base'
 import { cardsRepo } from './cards'
@@ -200,7 +200,8 @@ export const planBlocksRepo = {
 }
 
 /** Meta usada quando a pessoa nunca definiu uma: 2 horas de foco. */
-export const DEFAULT_GOAL = { tipoMeta: 'horas', valorMeta: 120 } as const
+import { DEFAULT_GOAL } from '@devstack/core/types'
+export { DEFAULT_GOAL }
 
 const goalsBase = createRepo(db.dailyGoals)
 

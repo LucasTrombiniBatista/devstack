@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
 import { checklistRepo } from '@/data/repos'
-import type { ChecklistItem } from '@/data/types'
+import type { ChecklistItem } from '@devstack/core/types'
 import { cn } from '@/lib/utils'
 import { useDraft } from './useDraft'
 

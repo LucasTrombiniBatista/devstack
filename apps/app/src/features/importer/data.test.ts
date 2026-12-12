@@ -5,11 +5,11 @@ import { boardsRepo, cardsRepo, checklistRepo, columnsRepo, tracksRepo } from '@
 import { ensureSeed } from '@/data/seed'
 import { captureTarget, createCardFromText, createCardFromUrl } from '@/features/capture/capture'
 import { setMetadataProvider, webMetadataProvider } from '@/features/capture/metadata'
-import { fallbackTitle, platformFromUrl, tipoFromUrl } from '@/features/capture/url'
+import { fallbackTitle, platformFromUrl, tipoFromUrl } from '@devstack/core/url'
 import { resetDb, TEST_LABELS } from '@/test/db'
 import { applyImport, planImport } from './apply'
 import { exportBackup, exportCsv, exportMarkdown, restoreBackup } from './backup'
-import { parseImport } from './parse'
+import { parseImport } from '@devstack/core/parse'
 
 async function seeded() {
   await ensureSeed(TEST_LABELS)

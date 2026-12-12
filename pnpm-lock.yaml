@@ -175,6 +175,9 @@ importers:
 
   apps/app:
     dependencies:
+      '@devstack/core':
+        specifier: workspace:*
+        version: link:../../packages/core
       '@dnd-kit/core':
         specifier: ^6.3.1
         version: 6.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -308,6 +311,18 @@ importers:
       jsdom:
         specifier: ^31.0.0
         version: 31.0.0
+      typescript:
+        specifier: ~7.0.2
+        version: 7.0.2
+      vite:
+        specifier: ^8.3.6
+        version: 8.3.7(@types/node@24.19.2)(jiti@2.7.0)
+      vitest:
+        specifier: ^5.1.0
+        version: 5.1.0(@types/node@24.19.2)(jsdom@31.0.0)(vite@8.3.7(@types/node@24.19.2)(jiti@2.7.0))
+
+  packages/core:
+    devDependencies:
       typescript:
         specifier: ~7.0.2
         version: 7.0.2

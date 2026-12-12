@@ -1,7 +1,7 @@
 import { Pause, Play, SkipForward, Square, Timer } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/button'
-import type { Card } from '@/data/types'
+import type { Card } from '@devstack/core/types'
 import { isEngaged, type TimerState } from './engine'
 import { timer } from './store'
 import { startFocus } from './useClock'

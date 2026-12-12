@@ -1,4 +1,4 @@
-import type { CardPrioridade, CardTipo } from '@/data/types'
+import type { CardPrioridade, CardTipo } from '@devstack/core/types'
 
 export const TIPOS: CardTipo[] = [
   'video',

@@ -1,5 +1,5 @@
 import { db } from '@/data/db'
-import type { Card, Data } from '@/data/types'
+import type { Card, Data } from '@devstack/core/types'
 import { byOrdem, ordemAtEnd, ordemAtIndex } from '@/lib/order'
 import { nowIso } from '@/lib/ids'
 import { bump, createRepo } from './base'

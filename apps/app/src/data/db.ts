@@ -9,7 +9,7 @@ import type {
   Session,
   Settings,
   Track,
-} from './types'
+} from '@devstack/core/types'
 
 export type DevStackDB = Dexie & {
   boards: Table<Board, string>

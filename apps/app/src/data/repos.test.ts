@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { db } from '@/data/db'
 import { boardsRepo, cardsRepo, checklistRepo, columnsRepo, tracksRepo } from '@/data/repos'
 import { ensureSeed, SETTINGS_ID } from '@/data/seed'
-import type { Column, ColumnPapel } from '@/data/types'
+import type { Column, ColumnPapel } from '@devstack/core/types'
 import { TEST_LABELS } from '@/test/db'
 
 async function seeded() {

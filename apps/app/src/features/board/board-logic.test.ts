@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { Card, Column, Track } from '@/data/types'
+import type { Card, Column, Track } from '@devstack/core/types'
 import { cardProgress } from '@/features/card/progress'
 import {
   formatDuration,
@@ -9,7 +9,7 @@ import {
   normalizeText,
   parseTags,
   weekBounds,
-} from '@/lib/format'
+} from '@devstack/core/format'
 import {
   buildCells,
   buildLanes,

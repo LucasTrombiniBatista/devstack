@@ -6,7 +6,7 @@ import {
   ensureContrast,
   readableOn,
   resolveAppearance,
-} from '@/app/appearance'
+} from './appearance'
 
 describe('aparência', () => {
   it('não sobrescreve nada no visual padrão', () => {

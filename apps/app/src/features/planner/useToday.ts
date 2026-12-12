@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { localDate } from '@/lib/format'
+import { localDate } from '@devstack/core/format'
 
 /** Milissegundos até a próxima meia-noite local, com folga para não cair antes dela. */
 function msUntilMidnight(now: Date): number {

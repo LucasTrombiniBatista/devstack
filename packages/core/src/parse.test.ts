@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import devstack from '../../../../../DevStack.md?raw'
+import devstack from '../../../DevStack.md?raw'
 import { parseDuration, parseImport } from './parse'
 
 const result = parseImport(devstack)

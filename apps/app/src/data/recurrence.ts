@@ -1,4 +1,4 @@
-import type { PlanBlock } from './types'
+import type { PlanBlock } from '@devstack/core/types'
 
 /** Dia da semana (0 = domingo) de um AAAA-MM-DD, no fuso local. */
 export function weekdayOf(day: string): number {

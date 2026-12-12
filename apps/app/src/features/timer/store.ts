@@ -2,7 +2,7 @@ import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { sessionsRepo, settingsRepo } from '@/data/repos'
 import { DEFAULT_SETTINGS, SETTINGS_ID } from '@/data/seed'
-import type { PomodoroConfig } from '@/data/types'
+import type { PomodoroConfig } from '@devstack/core/types'
 import {
   advance,
   begin,

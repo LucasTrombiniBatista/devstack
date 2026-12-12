@@ -1,6 +1,6 @@
 import i18n from '@/app/i18n'
 import { DEFAULT_COLUMNS, type SeedLabels } from '@/data/seed'
-import type { ColumnPapel } from '@/data/types'
+import type { ColumnPapel } from '@devstack/core/types'
 
 /** Nomes do quadro inicial no idioma escolhido. Depois de criados, são dados e não mudam mais. */
 export function seedLabels(language: string): SeedLabels {

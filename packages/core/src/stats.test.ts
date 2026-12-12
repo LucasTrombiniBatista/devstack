@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { Card, DailyGoal, Session, Track } from '@/data/types'
+import type { Card, DailyGoal, Session, Track } from './types'
 import { computeLobby } from './stats'
 
 const base = { criadoEm: '', atualizadoEm: '', versao: 1, removidoEm: null }

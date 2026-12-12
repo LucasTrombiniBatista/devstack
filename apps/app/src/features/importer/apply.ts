@@ -1,11 +1,11 @@
 import { db } from '@/data/db'
 import { stamp } from '@/data/repos/base'
-import type { Card, ChecklistItem, Column, Track } from '@/data/types'
+import type { Card, ChecklistItem, Column, Track } from '@devstack/core/types'
 import { TRACK_COLORS } from '@/features/tracks/colors'
-import { normalizeText } from '@/lib/format'
+import { normalizeText } from '@devstack/core/format'
 import { nowIso } from '@/lib/ids'
 import { byOrdem, ordemSequence } from '@/lib/order'
-import type { ParsedCard } from './parse'
+import type { ParsedCard } from '@devstack/core/parse'
 
 const alive = <T extends { removidoEm: string | null }>(entity: T) => entity.removidoEm === null
 

@@ -1,4 +1,4 @@
-import type { Card } from '@/data/types'
+import type { Card } from '@devstack/core/types'
 
 /**
  * Progresso mostrado no card: quando há checklist, ela manda ("1/3");

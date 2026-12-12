@@ -14,9 +14,9 @@ import {
 } from '@/components/ui/dialog'
 import { Textarea } from '@/components/ui/textarea'
 import { boardsRepo } from '@/data/repos'
-import { formatDuration } from '@/lib/format'
+import { formatDuration } from '@devstack/core/format'
 import { applyImport, ImportError, planImport } from './apply'
-import { parseImport } from './parse'
+import { parseImport } from '@devstack/core/parse'
 
 function ImportForm({ initialText }: { initialText: string }) {
   const { t } = useTranslation()

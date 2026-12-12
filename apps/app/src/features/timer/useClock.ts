@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { useSettings } from '@/app/settings-store'
 import { settingsRepo } from '@/data/repos'
 import { DEFAULT_SETTINGS, SETTINGS_ID } from '@/data/seed'
-import type { Card, PomodoroConfig } from '@/data/types'
+import type { Card, PomodoroConfig } from '@devstack/core/types'
 import {
   elapsedMs,
   formatClock,

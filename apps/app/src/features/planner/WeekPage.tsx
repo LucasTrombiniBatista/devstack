@@ -25,10 +25,10 @@ import {
   tracksRepo,
 } from '@/data/repos'
 import { DEFAULT_SETTINGS, SETTINGS_ID } from '@/data/seed'
-import type { Card, PlanBlock, Track } from '@/data/types'
+import type { Card, PlanBlock, Track } from '@devstack/core/types'
 import { TrackDot } from '@/features/tracks/TrackDot'
 import { byOrdem } from '@/lib/order'
-import { formatDuration, formatWeekRange, isoWeek, normalizeText } from '@/lib/format'
+import { formatDuration, formatWeekRange, isoWeek, normalizeText } from '@devstack/core/format'
 import { cn } from '@/lib/utils'
 import { moveBlock, planCard, resizeBlock } from './actions'
 import { PlanDialog } from './PlanDialog'

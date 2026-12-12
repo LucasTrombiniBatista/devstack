@@ -1,4 +1,4 @@
-import type { Card, Column, Track } from '@/data/types'
+import type { Card, Column, Track } from '@devstack/core/types'
 import { matchesFilters, type BoardFilters } from './filters'
 
 /** Raia única, usada quando o quadro não está agrupado por trilha. */

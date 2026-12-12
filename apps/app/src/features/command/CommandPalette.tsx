@@ -30,7 +30,7 @@ import { cardsRepo } from '@/data/repos'
 import { EMPTY_FILTERS, matchesFilters } from '@/features/board/filters'
 import { captureTarget, createCardFromText } from '@/features/capture/capture'
 import { startFocus } from '@/features/timer/useClock'
-import { isUrl, normalizeText } from '@/lib/format'
+import { isUrl, normalizeText } from '@devstack/core/format'
 
 type Action = { id: string; label: string; icon: LucideIcon; run: () => void | Promise<void> }
 

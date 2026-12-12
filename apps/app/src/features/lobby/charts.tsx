@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { parseDay } from '@/features/planner/time'
 import { heatLevel, SERIES, shade } from './colors'
-import type { DayFocus, TrackTime, WeekDone } from './stats'
+import type { DayFocus, TrackTime, WeekDone } from '@devstack/core/stats'
 
 /**
  * Gráficos do Lobby em SVG próprio. As cores saem dos tokens da aparência

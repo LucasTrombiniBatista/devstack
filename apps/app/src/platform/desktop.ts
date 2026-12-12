@@ -5,7 +5,7 @@ import { parseHtmlMetadata } from '@/features/capture/html'
 import { setMetadataProvider, webMetadataProvider } from '@/features/capture/metadata'
 import { elapsedMs, formatClock, isEngaged, remainingMs } from '@/features/timer/engine'
 import { timer, useTimer } from '@/features/timer/store'
-import { APP_NAME } from '@/lib/constants'
+import { APP_NAME } from '@devstack/core/constants'
 import { openExternal } from './runtime'
 
 const PAGE_LIMIT = 500_000

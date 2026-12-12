@@ -16,7 +16,14 @@ import {
 } from '@/components/ui/select'
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from '@/components/ui/sheet'
 import { cardsRepo, checklistRepo, columnsRepo, sessionsRepo, tracksRepo } from '@/data/repos'
-import type { Card, CardPrioridade, CardTipo, ChecklistItem, Column, Track } from '@/data/types'
+import type {
+  Card,
+  CardPrioridade,
+  CardTipo,
+  ChecklistItem,
+  Column,
+  Track,
+} from '@devstack/core/types'
 import { PRIORIDADES, TIPOS } from '@/features/card/options'
 import { isEngaged } from '@/features/timer/engine'
 import { SessionsEditor } from '@/features/timer/SessionsEditor'
@@ -24,7 +31,7 @@ import { spentLabel } from '@/features/timer/spent'
 import { useTimer } from '@/features/timer/store'
 import { startFocus } from '@/features/timer/useClock'
 import { TrackDot } from '@/features/tracks/TrackDot'
-import { parseTags } from '@/lib/format'
+import { parseTags } from '@devstack/core/format'
 import { ChecklistEditor } from './ChecklistEditor'
 import { LinksEditor } from './LinksEditor'
 import { NotesEditor } from './NotesEditor'

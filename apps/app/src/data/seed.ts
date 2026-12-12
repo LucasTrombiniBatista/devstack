@@ -1,5 +1,5 @@
 import { db } from '@/data/db'
-import type { Board, Column, ColumnPapel, Settings } from '@/data/types'
+import type { Board, Column, ColumnPapel, Settings } from '@devstack/core/types'
 import { ordemSequence } from '@/lib/order'
 import { stamp } from './repos/base'
 

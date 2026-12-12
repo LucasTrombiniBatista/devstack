@@ -1,6 +1,6 @@
 import { db } from '@/data/db'
-import type { Card, CardTipo } from '@/data/types'
-import { formatDuration } from '@/lib/format'
+import type { Card, CardTipo } from '@devstack/core/types'
+import { formatDuration } from '@devstack/core/format'
 import { byOrdem } from '@/lib/order'
 
 const TABLES = [

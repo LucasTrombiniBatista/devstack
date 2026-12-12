@@ -124,3 +124,6 @@ export interface Settings extends Entity {
 
 /** Dados de uma entidade sem os campos de controle. */
 export type Data<T extends Entity> = Omit<T, keyof Entity>
+
+/** Meta diária usada enquanto a pessoa não define uma. */
+export const DEFAULT_GOAL = { tipoMeta: 'horas', valorMeta: 120 } as const

@@ -1,6 +1,6 @@
 import { create } from 'zustand'
-import type { Card, CardPrioridade, CardTipo } from '@/data/types'
-import { normalizeText } from '@/lib/format'
+import type { Card, CardPrioridade, CardTipo } from '@devstack/core/types'
+import { normalizeText } from '@devstack/core/format'
 
 export type BoardFilters = {
   search: string

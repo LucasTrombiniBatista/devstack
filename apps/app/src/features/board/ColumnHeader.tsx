@@ -8,7 +8,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { columnsRepo } from '@/data/repos'
-import type { Column } from '@/data/types'
+import type { Column } from '@devstack/core/types'
 import { cn } from '@/lib/utils'
 
 type Props = {
