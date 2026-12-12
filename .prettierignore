@@ -9,3 +9,4 @@ apps/app/src-tauri/target
 playwright-report
 test-results
 video
+next-env.d.ts
