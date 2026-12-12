@@ -35,7 +35,7 @@ Como ficou:
 
 - [x] `pnpm-workspace.yaml` com `apps/*` e `packages/*`
 - [x] `packages/core`: tipos, parser do `DevStack.md`, `stats.ts`, `appearance.ts`
-- [ ] `packages/ui`: componentes shadcn e tokens do tema (movido para a N2, junto do primeiro app que vai usar)
+- [x] `packages/ui`: tokens do tema (feito na N2, junto do site)
 - [x] `packages/i18n`: locales pt-BR e en
 - [x] CI por workspace
 
@@ -50,10 +50,21 @@ Como ficou:
 
 ### N2: Site público (`apps/site`)
 
-- [ ] Landing, download com a release mais recente (ISR) e changelog a partir do `CHANGELOG.md`
-- [ ] Docs bilíngues (`next-intl`, `/pt-BR` e `/en`)
-- [ ] `generateMetadata` e imagens OG com `next/og`
-- [ ] Deploy `standalone` na VPS, atrás do Caddy; o app web em `/app`
+- [x] Landing, download com a release mais recente (ISR) e changelog a partir do `CHANGELOG.md`
+- [x] Site bilíngue (`/pt-BR` e `/en`)
+- [x] `generateMetadata` com idiomas alternativos
+- [ ] Imagens OG com `next/og`
+- [ ] Deploy `standalone` na VPS, atrás do Caddy; o app web em `/app` (depende da VPS da V1)
+
+Como ficou:
+
+- `apps/site` em Next.js 16 com App Router, `cacheComponents` e Partial Prefetching. As seis páginas (início, baixar e novidades, nos dois idiomas) saem estáticas no build.
+- Idiomas pelo caminho nativo do Next.js (`app/[lang]` com dicionários), sem `next-intl`: uma dependência a menos. O `proxy.ts` manda `/` e páginas sem idioma para `/pt-BR` ou `/en` conforme o navegador. Os textos ficam em `packages/i18n/locales/site`, com o mesmo teste de paridade do app.
+- Baixar lê a última release da API do GitHub com `'use cache'` e `cacheLife('hours')`: uma release nova aparece sem novo deploy. Sem resposta do GitHub, a página mostra um aviso e o link das releases.
+- Novidades renderiza o `CHANGELOG.md` da raiz no build (só em português; a versão em inglês avisa).
+- `packages/ui/theme.css` tem o tema "Carmim" (tokens, modo escuro, fontes e estilos base). O app importa o mesmo arquivo e o CSS gerado ficou idêntico byte a byte. O site segue o tema do sistema.
+- O link "Abrir o app" aponta para `/app/` (ou `NEXT_PUBLIC_APP_URL`), que só existe depois do deploy na VPS.
+- `apps/site/e2e`: redirecionamento por idioma, troca de idioma, baixar e novidades, e axe (WCAG A e AA) nos dois temas. O axe pegou um quadro com cor de card creme no tema escuro, já corrigido.
 
 ### N3: Comunidade
 
