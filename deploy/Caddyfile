@@ -1,0 +1,33 @@
+# Um domínio para tudo: cookie de sessão first-party e sem CORS no navegador.
+#   /api/*  → API Spring Boot
+#   /app/*  → app web (arquivos estáticos do Vite)
+#   resto   → site Next.js
+# O Caddy emite e renova o certificado sozinho.
+{$DOMAIN} {
+	encode zstd gzip
+
+	handle /api/* {
+		reverse_proxy api:8080
+	}
+
+	redir /app /app/ 308
+	handle_path /app/* {
+		root * /srv/app
+		file_server
+	}
+
+	handle {
+		reverse_proxy site:3100
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+	}
+}
+
+# www vai para o domínio principal.
+www.{$DOMAIN} {
+	redir https://{$DOMAIN}{uri} 308
+}
