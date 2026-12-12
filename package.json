@@ -9,7 +9,7 @@
     "lint": "oxlint",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "pnpm -r run test",
+    "test": "pnpm -r --workspace-concurrency=1 run test",
     "e2e": "pnpm -r run e2e",
     "tauri": "pnpm --filter @devstack/app tauri"
   },
