@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import en from '../locales/en.json'
 import ptBR from '../locales/pt-BR.json'
+import siteEn from '../locales/site/en.json'
+import sitePt from '../locales/site/pt-BR.json'
 
 type Tree = { [key: string]: string | Tree }
 
@@ -22,10 +24,16 @@ const base = (key: string) => key.replace(PLURAL, '')
 const vars = (text: string) =>
   [...new Set([...text.matchAll(/\{\{\s*([\w.-]+)[^}]*\}\}/g)].map((m) => m[1]))].sort()
 
-const pt = flatten(ptBR as Tree)
-const enFlat = flatten(en as Tree)
+// App e site têm dicionários próprios; as mesmas regras valem para os dois.
+const sets = [
+  ['app', ptBR, en],
+  ['site', sitePt, siteEn],
+] as const
 
-describe('locales pt-BR × en', () => {
+describe.each(sets)('locales %s: pt-BR × en', (_name, ptTree, enTree) => {
+  const pt = flatten(ptTree as Tree)
+  const enFlat = flatten(enTree as Tree)
+
   it('têm as mesmas chaves (ignorando sufixos de plural)', () => {
     const ptKeys = new Set([...pt.keys()].map(base))
     const enKeys = new Set([...enFlat.keys()].map(base))

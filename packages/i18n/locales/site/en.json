@@ -1,0 +1,70 @@
+{
+  "meta": {
+    "description": "A study Kanban for developers: paste a link, drag the card, focus and track your consistency. Free, open source and local-first."
+  },
+  "nav": {
+    "home": "Home",
+    "download": "Download",
+    "changelog": "Changelog",
+    "github": "GitHub",
+    "openApp": "Open the app",
+    "language": "Português"
+  },
+  "home": {
+    "title": "Your studies on one board, from backlog to done",
+    "lead": "Every course, article or video becomes a card. Plan your week, focus with the timer and watch your consistency grow. No account, no server: your data stays on your device.",
+    "ctaDownload": "Download for Windows",
+    "ctaWeb": "Use it in the browser",
+    "screenshotAlt": "DevStack board with the Backlog, This week, Today, Studying, Review and Done columns",
+    "featuresTitle": "What you can do",
+    "features": {
+      "board": {
+        "title": "Kanban board",
+        "text": "Six columns with a WIP limit on Studying. Drag with mouse, touch or keyboard only; colored tracks, filters and search."
+      },
+      "capture": {
+        "title": "Paste a link, get a card",
+        "text": "Title, platform and type come from the URL. Import a whole backlog from Markdown, with headings becoming tracks."
+      },
+      "focus": {
+        "title": "Focus mode",
+        "text": "Pomodoro or stopwatch started from the card. Every session adds to the card's time, and the timer survives page reloads."
+      },
+      "week": {
+        "title": "Today and Week",
+        "text": "Spread cards across the days, compare planned against available time and close the day pushing what is left."
+      },
+      "lobby": {
+        "title": "Consistency you can see",
+        "text": "Focus hours, day streak, goals met and a yearly heatmap in the GitHub style."
+      },
+      "local": {
+        "title": "Local-first and offline",
+        "text": "Data lives in IndexedDB. The site opens offline after the first visit and the desktop app updates itself."
+      }
+    },
+    "openSourceTitle": "Open source, MIT license",
+    "openSourceText": "The code is on GitHub. Ideas, issues and pull requests are welcome."
+  },
+  "download": {
+    "title": "Download",
+    "lead": "Windows installer. The web version works in any modern browser.",
+    "latest": "Version {{version}}",
+    "publishedOn": "Released on {{date}}",
+    "msi": "MSI installer",
+    "exe": "EXE installer",
+    "allReleases": "All releases",
+    "unavailable": "Could not check the latest release right now. See the releases on GitHub.",
+    "smartScreenTitle": "Windows warning",
+    "smartScreenText": "The installer is not code-signed yet. Windows shows a SmartScreen warning: click \"More info\" and then \"Run anyway\". Machines with Smart App Control turned on block the install; use the web version there."
+  },
+  "changelog": {
+    "title": "Changelog",
+    "lead": "Everything that changed in each version.",
+    "onlyPortuguese": "The changelog is written in Portuguese."
+  },
+  "footer": {
+    "license": "MIT license",
+    "localFirst": "Your data stays on your device."
+  }
+}
