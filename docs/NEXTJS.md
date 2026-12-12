@@ -20,10 +20,15 @@ Regras:
 
 ### N0: React moderno no app atual
 
-- [ ] React Compiler no `@vitejs/plugin-react`, medindo o quadro com 1.000 cards antes e depois
-- [ ] Error Boundaries por rota, junto do `Suspense` que já existe
+- [x] React Compiler no `@vitejs/plugin-react`, medindo o quadro com 1.000 cards antes e depois (avaliado e descartado, ver abaixo)
+- [x] Error Boundaries por rota, junto do `Suspense` que já existe
 - [ ] `useActionState` e `useOptimistic` nos formulários do card e no arrastar
 - [ ] TanStack Query entrando por `src/data/api` (previsto para a V1)
+
+Como ficou:
+
+- React Compiler (via Babel, o caminho estável) medido com o teste de 1.000 cards, 3 rodadas de cada: o arrasto ficou igual (p95 16,7 ms, que é o teto de 60 Hz), a abertura piorou (média de 214 ms para 274 ms) e o pacote principal cresceu de 510 kB para 565 kB. Sem ganho, ficou de fora. Vale medir de novo quando o compilador em Rust (`oxc`) sair do experimental.
+- `RouteErrorBoundary` em volta de cada tela (dentro da casca e no modo foco): um erro mostra o aviso no lugar da tela, a navegação continua e há "Tentar de novo" e "Recarregar". Trocar de rota limpa o erro.
 
 ### N1: Monorepo
 
