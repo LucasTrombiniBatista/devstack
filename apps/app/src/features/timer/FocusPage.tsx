@@ -1,3 +1,4 @@
+import { PageFallback } from '@/app/layout/PageFallback'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { ArrowLeft, ExternalLink } from 'lucide-react'
 import type { ReactNode } from 'react'
@@ -43,7 +44,8 @@ export function FocusPage() {
   const mine = isEngaged(state) && state.cardId === (cardId ?? null)
   const phase = usePhaseLabel(mine ? state : null)
 
-  if (data === undefined) return null
+  // Fora da casca não há barra lateral: sem isto a tela fica em branco enquanto o card carrega.
+  if (data === undefined) return <PageFallback />
   if (cardId && data.card === null) return <Navigate to="/board" replace />
   const { card, items, spent } = data
 
