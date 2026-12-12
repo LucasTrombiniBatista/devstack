@@ -1,0 +1,56 @@
+# Produção na VPS, em /srv/devstack. O workflow "Deploy" copia este arquivo e o Caddyfile
+# e roda `docker compose pull && docker compose up -d`. Segredos ficam só no .env da VPS.
+name: devstack
+
+services:
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ['80:80', '443:443']
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./app:/srv/app:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [site, api]
+
+  site:
+    image: ghcr.io/${GHCR_OWNER}/devstack-site:${TAG:-latest}
+    restart: unless-stopped
+    environment:
+      SITE_URL: https://${DOMAIN}
+
+  api:
+    image: ghcr.io/${GHCR_OWNER}/devstack-api:${TAG:-latest}
+    restart: unless-stopped
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/devstack
+      SPRING_DATASOURCE_USERNAME: devstack
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
+      GITHUB_CLIENT_ID: ${GITHUB_CLIENT_ID}
+      GITHUB_CLIENT_SECRET: ${GITHUB_CLIENT_SECRET}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: devstack
+      POSTGRES_USER: devstack
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U devstack -d devstack']
+      interval: 5s
+      retries: 10
+    # Sem "ports": o banco só é visível dentro da rede do compose.
+
+volumes:
+  caddy_data:
+  caddy_config:
+  pgdata:

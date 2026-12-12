@@ -1,0 +1,8 @@
+**/node_modules
+**/.next
+**/dist
+**/target
+**/test-results
+apps/app/src-tauri
+video
+.git

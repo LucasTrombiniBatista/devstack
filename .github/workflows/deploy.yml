@@ -1,0 +1,107 @@
+name: Deploy
+
+# Publica site, app web e API na VPS a cada push na main. Fica desligado até a variável
+# de repositório DEPLOY_VPS valer "true" e os secrets VPS_HOST, VPS_USER e VPS_SSH_KEY existirem.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  REGISTRY: ghcr.io
+  # O GHCR exige nome de imagem em minúsculas.
+  OWNER: ${{ github.repository_owner }}
+
+jobs:
+  deploy:
+    if: vars.DEPLOY_VPS == 'true'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Dono das imagens em minúsculas
+        run: echo "OWNER=${OWNER,,}" >> "$GITHUB_ENV"
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Imagem da API
+        uses: docker/build-push-action@v6
+        with:
+          context: apps/api
+          push: true
+          tags: |
+            ${{ env.REGISTRY }}/${{ env.OWNER }}/devstack-api:latest
+            ${{ env.REGISTRY }}/${{ env.OWNER }}/devstack-api:${{ github.sha }}
+
+      - name: Imagem do site
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: apps/site/Dockerfile
+          push: true
+          tags: |
+            ${{ env.REGISTRY }}/${{ env.OWNER }}/devstack-site:latest
+            ${{ env.REGISTRY }}/${{ env.OWNER }}/devstack-site:${{ github.sha }}
+
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: App web (servido em /app)
+        run: pnpm --filter @devstack/app build
+
+      - name: Chave SSH
+        run: |
+          install -m 700 -d ~/.ssh
+          echo "${{ secrets.VPS_SSH_KEY }}" > ~/.ssh/deploy
+          chmod 600 ~/.ssh/deploy
+          ssh-keyscan -H "${{ secrets.VPS_HOST }}" >> ~/.ssh/known_hosts
+
+      - name: Copiar arquivos para a VPS
+        env:
+          TARGET: ${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}
+        run: |
+          ssh -i ~/.ssh/deploy "$TARGET" 'mkdir -p /srv/devstack/app'
+          rsync -az --delete -e "ssh -i ~/.ssh/deploy" apps/app/dist/ "$TARGET:/srv/devstack/app/"
+          rsync -az -e "ssh -i ~/.ssh/deploy" deploy/compose.yaml deploy/Caddyfile "$TARGET:/srv/devstack/"
+
+      - name: Subir a versão nova
+        env:
+          TARGET: ${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ACTOR: ${{ github.actor }}
+        run: |
+          ssh -i ~/.ssh/deploy "$TARGET" "
+            set -e
+            cd /srv/devstack
+            echo '$TOKEN' | docker login ghcr.io -u '$ACTOR' --password-stdin
+            TAG=${{ github.sha }} docker compose pull
+            TAG=${{ github.sha }} docker compose up -d --remove-orphans
+            docker compose exec -T caddy caddy reload --config /etc/caddy/Caddyfile
+            docker logout ghcr.io
+            docker image prune -f
+          "
+
+      - name: Conferir saúde
+        run: |
+          for i in $(seq 1 30); do
+            curl -fsS "https://${{ vars.DOMAIN }}/api/actuator/health" && exit 0
+            sleep 5
+          done
+          echo "A API não respondeu em 150 s" >&2
+          exit 1
