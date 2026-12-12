@@ -242,12 +242,21 @@ Detalhar cada versão só ao chegar nela, com o aprendizado do uso real.
 
 ### V1: contas, sync e progresso
 
-1. Backend Java 21 + Spring Boot + PostgreSQL + Flyway: auth JWT/OAuth2, API REST, OpenAPI.
+1. Backend Java 21 + Spring Boot + PostgreSQL + Flyway: login só com GitHub (OAuth2), API REST, OpenAPI, comunidade. Plano completo em [`COMMUNITY.md`](COMMUNITY.md):
+   - [ ] VPS base: servidor, domínio, Cloudflare, Caddy, deploy pelo Actions, backups
+   - [ ] Login com GitHub na web e no desktop
+   - [ ] Perfil público e trilhas compartilhadas
+   - [ ] Seguir e feed
+   - [ ] Comentários, reações e moderação
 2. Sync local-first: fila de mudanças no cliente, push/pull por `versao`, resolução de conflitos.
 3. Painel de progresso além do Lobby (horas por tecnologia, comparação entre dispositivos), metas diárias completas, rotina recorrente, revisão semanal, atalhos completos, filtros salvos.
 4. Docker, CI/CD e deploy público com HTTPS.
 
 **Pronto quando:** site com URL pública e pipeline.
+
+### React moderno e Next.js
+
+Monorepo com o app atual em Vite e um site público em Next.js para landing, docs e comunidade. Plano e checkboxes em [`NEXTJS.md`](NEXTJS.md).
 
 ### V2: microsserviços
 

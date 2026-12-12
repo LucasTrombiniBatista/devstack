@@ -21,7 +21,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
-          workspaces: src-tauri
+          workspaces: apps/app/src-tauri
       - run: pnpm install --frozen-lockfile
       - name: Notas da versão a partir do CHANGELOG
         id: notes
@@ -37,6 +37,7 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         with:
+          projectPath: apps/app
           tagName: ${{ github.ref_name }}
           releaseName: DevStack ${{ github.ref_name }}
           releaseBody: ${{ steps.notes.outputs.body }}

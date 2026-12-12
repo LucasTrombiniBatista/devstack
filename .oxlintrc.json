@@ -10,5 +10,11 @@
       }
     ]
   },
-  "ignorePatterns": ["dist", "src/components/ui", "src-tauri", "video"]
+  "ignorePatterns": [
+    "**/dist",
+    "**/.next",
+    "apps/app/src/components/ui",
+    "apps/app/src-tauri",
+    "video"
+  ]
 }

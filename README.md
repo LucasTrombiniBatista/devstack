@@ -109,7 +109,7 @@ Also requires Rust (toolchain `stable-x86_64-pc-windows-msvc`), Visual Studio Bu
 
 ```bash
 pnpm tauri dev     # desktop app in development mode
-pnpm tauri build   # builds the installer into src-tauri/target/release/bundle
+pnpm tauri build   # builds the installer into apps/app/src-tauri/target/release/bundle
 ```
 
 When Smart App Control is on, it also blocks the programs Rust compiles during the build. That is why the desktop app is built on GitHub Actions: the CI `desktop` job checks the Rust code, and the `Release` workflow builds the installer for every `vX.Y.Z` tag.
