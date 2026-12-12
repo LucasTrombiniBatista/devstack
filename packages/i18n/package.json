@@ -5,7 +5,9 @@
   "type": "module",
   "exports": {
     "./en.json": "./locales/en.json",
-    "./pt-BR.json": "./locales/pt-BR.json"
+    "./pt-BR.json": "./locales/pt-BR.json",
+    "./site/en.json": "./locales/site/en.json",
+    "./site/pt-BR.json": "./locales/site/pt-BR.json"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

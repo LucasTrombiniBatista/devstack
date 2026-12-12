@@ -1,0 +1,70 @@
+{
+  "meta": {
+    "description": "Kanban de estudos para quem programa: cole um link, arraste o card, foque e acompanhe sua constância. Grátis, open source e local-first."
+  },
+  "nav": {
+    "home": "Início",
+    "download": "Baixar",
+    "changelog": "Novidades",
+    "github": "GitHub",
+    "openApp": "Abrir o app",
+    "language": "English"
+  },
+  "home": {
+    "title": "Seus estudos num quadro, do backlog ao feito",
+    "lead": "Cada curso, artigo ou vídeo vira um card. Você planeja a semana, foca com o timer e vê a constância crescer. Sem conta e sem servidor: seus dados ficam no seu aparelho.",
+    "ctaDownload": "Baixar para Windows",
+    "ctaWeb": "Usar no navegador",
+    "screenshotAlt": "Quadro do DevStack com as colunas Backlog, Esta semana, Hoje, Estudando, Revisão e Feito",
+    "featuresTitle": "O que dá para fazer",
+    "features": {
+      "board": {
+        "title": "Quadro Kanban",
+        "text": "Seis colunas com limite de WIP em Estudando. Arraste com mouse, toque ou só teclado; trilhas coloridas, filtros e busca."
+      },
+      "capture": {
+        "title": "Cole um link, ganhe um card",
+        "text": "Título, plataforma e tipo saem do endereço. Importe um backlog inteiro em Markdown, com títulos virando trilhas."
+      },
+      "focus": {
+        "title": "Modo foco",
+        "text": "Pomodoro ou cronômetro iniciado pelo card. Cada sessão soma no tempo do card e o timer sobrevive a recarregar a página."
+      },
+      "week": {
+        "title": "Hoje e Semana",
+        "text": "Distribua os cards pelos dias, veja planejado contra disponível e encerre o dia empurrando o que ficou."
+      },
+      "lobby": {
+        "title": "Constância à vista",
+        "text": "Horas de foco, sequência de dias, metas batidas e mapa de calor anual no estilo do GitHub."
+      },
+      "local": {
+        "title": "Local-first e offline",
+        "text": "Os dados ficam no IndexedDB. O site abre sem internet depois da primeira visita e o desktop se atualiza sozinho."
+      }
+    },
+    "openSourceTitle": "Open source, licença MIT",
+    "openSourceText": "O código está no GitHub. Sugestões, issues e pull requests são bem-vindos."
+  },
+  "download": {
+    "title": "Baixar",
+    "lead": "Instalador para Windows. A versão web funciona em qualquer navegador moderno.",
+    "latest": "Versão {{version}}",
+    "publishedOn": "Publicada em {{date}}",
+    "msi": "Instalador MSI",
+    "exe": "Instalador EXE",
+    "allReleases": "Todas as versões",
+    "unavailable": "Não foi possível consultar a última versão agora. Veja as versões no GitHub.",
+    "smartScreenTitle": "Aviso do Windows",
+    "smartScreenText": "O instalador ainda não tem assinatura de código. O Windows mostra o aviso do SmartScreen: clique em \"Mais informações\" e depois em \"Executar assim mesmo\". Máquinas com o Controle Inteligente de Aplicativos ligado bloqueiam a instalação; nelas, use a versão web."
+  },
+  "changelog": {
+    "title": "Novidades",
+    "lead": "Tudo o que mudou em cada versão.",
+    "onlyPortuguese": "O histórico é escrito em português."
+  },
+  "footer": {
+    "license": "Licença MIT",
+    "localFirst": "Seus dados ficam no seu aparelho."
+  }
+}
