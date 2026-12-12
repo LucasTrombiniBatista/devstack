@@ -1,3 +1,4 @@
+import { DEVSTACK_MD } from './paths'
 import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 
@@ -25,7 +26,7 @@ type Dump = Record<(typeof STORES)[number], Row[]>
  * e "**… (um card com checklist)**" também viram um card cada.
  */
 function expectedFromFile() {
-  const lines = readFileSync('DevStack.md', 'utf8').split(/\r?\n/)
+  const lines = readFileSync(DEVSTACK_MD, 'utf8').split(/\r?\n/)
   const start = lines.findIndex((line) => /^## 15\. /.test(line))
   const trilhas: { nome: string; cards: number }[] = []
   let checklistAberto = false
@@ -163,7 +164,7 @@ async function importDevStack(page: Page, total: number) {
   await page.goto('/#/settings')
   await page.getByRole('button', { name: 'Importar lista' }).click()
   const dialog = page.getByRole('dialog', { name: 'Importar lista' })
-  await dialog.getByLabel('Abrir arquivo').setInputFiles('DevStack.md')
+  await dialog.getByLabel('Abrir arquivo').setInputFiles(DEVSTACK_MD)
   await dialog.getByRole('button', { name: `Importar ${total} cards` }).click()
   await expect(
     page.getByRole('region', { name: 'Backlog' }).getByRole('button', {
@@ -183,7 +184,7 @@ test('importar o DevStack.md: contagens batem com o arquivo e aparecem no Quadro
   await page.goto('/#/settings')
   await page.getByRole('button', { name: 'Importar lista' }).click()
   const dialog = page.getByRole('dialog', { name: 'Importar lista' })
-  await dialog.getByLabel('Abrir arquivo').setInputFiles('DevStack.md')
+  await dialog.getByLabel('Abrir arquivo').setInputFiles(DEVSTACK_MD)
   await expect(
     dialog.getByText(`${expected.cards} cards novos em ${expected.trilhas.length} trilhas.`),
   ).toBeVisible()
@@ -245,7 +246,7 @@ test('importar duas vezes não duplica nada no banco', async ({ page }) => {
   await page.goto('/#/settings')
   await page.getByRole('button', { name: 'Importar lista' }).click()
   const dialog = page.getByRole('dialog', { name: 'Importar lista' })
-  await dialog.getByLabel('Abrir arquivo').setInputFiles('DevStack.md')
+  await dialog.getByLabel('Abrir arquivo').setInputFiles(DEVSTACK_MD)
   await expect(dialog.getByText(`${cards} já existem e serão ignorados.`)).toBeVisible()
   await expect(dialog.getByRole('button', { name: 'Importar 0 cards' })).toBeDisabled()
   await dialog.getByRole('button', { name: 'Cancelar' }).click()

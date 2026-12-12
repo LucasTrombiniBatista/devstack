@@ -109,7 +109,7 @@ Requer também Rust (toolchain `stable-x86_64-pc-windows-msvc`), Visual Studio B
 
 ```bash
 pnpm tauri dev     # app desktop em modo de desenvolvimento
-pnpm tauri build   # gera o instalador em src-tauri/target/release/bundle
+pnpm tauri build   # gera o instalador em apps/app/src-tauri/target/release/bundle
 ```
 
 O Controle Inteligente de Aplicativos, quando ligado, também bloqueia os programas que o Rust compila durante o build. Por isso o desktop é compilado pelo GitHub Actions: o job `desktop` do CI confere o código Rust, e o workflow `Release` gera o instalador a cada tag `vX.Y.Z`.

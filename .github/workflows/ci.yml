@@ -25,7 +25,7 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build
-      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm --filter @devstack/app exec playwright install --with-deps chromium
       - run: pnpm e2e
 
   desktop:
@@ -41,7 +41,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
-          workspaces: src-tauri
+          workspaces: apps/app/src-tauri
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
-      - run: cargo clippy --manifest-path src-tauri/Cargo.toml -- -D warnings
+      - run: cargo clippy --manifest-path apps/app/src-tauri/Cargo.toml -- -D warnings

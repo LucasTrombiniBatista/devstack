@@ -1,3 +1,4 @@
+import { DEVSTACK_MD } from './paths'
 import { expect, test } from '@playwright/test'
 
 test.use({ locale: 'pt-BR' })
@@ -7,7 +8,7 @@ test('importa a Parte B do DevStack.md, faz backup e restaura', async ({ page })
   await page.getByRole('button', { name: 'Importar lista' }).click()
   const dialog = page.getByRole('dialog', { name: 'Importar lista' })
 
-  await dialog.getByLabel('Abrir arquivo').setInputFiles('DevStack.md')
+  await dialog.getByLabel('Abrir arquivo').setInputFiles(DEVSTACK_MD)
   await expect(dialog.getByText('117 cards novos em 10 trilhas.')).toBeVisible()
   await expect(
     dialog
@@ -36,7 +37,7 @@ test('importa a Parte B do DevStack.md, faz backup e restaura', async ({ page })
   await page.keyboard.press('Control+k')
   await page.getByPlaceholder('Novo card, colar link ou buscar…').fill('importar')
   await page.getByRole('option', { name: 'Importar lista' }).click()
-  await dialog.getByLabel('Abrir arquivo').setInputFiles('DevStack.md')
+  await dialog.getByLabel('Abrir arquivo').setInputFiles(DEVSTACK_MD)
   await expect(dialog.getByText('117 já existem e serão ignorados.')).toBeVisible()
   await expect(dialog.getByRole('button', { name: 'Importar 0 cards' })).toBeDisabled()
   await dialog.getByRole('button', { name: 'Cancelar' }).click()

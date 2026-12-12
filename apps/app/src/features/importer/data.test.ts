@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import devstack from '../../../DevStack.md?raw'
+import devstack from '../../../../../DevStack.md?raw'
 import { db } from '@/data/db'
 import { boardsRepo, cardsRepo, checklistRepo, columnsRepo, tracksRepo } from '@/data/repos'
 import { ensureSeed } from '@/data/seed'

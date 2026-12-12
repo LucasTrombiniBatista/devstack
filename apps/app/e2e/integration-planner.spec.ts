@@ -1,4 +1,5 @@
 ﻿import { expect, test, type Locator, type Page } from '@playwright/test'
+import { DEVSTACK_MD } from './paths'
 
 /**
  * Consistência entre o planejamento da Semana (/#/week) e a tela Hoje (/#/today).
@@ -69,7 +70,7 @@ test('bloco arrastado na Semana para hoje aparece em Hoje; o de amanhã não', a
   await page.goto('/#/settings')
   await page.getByRole('button', { name: 'Importar lista' }).click()
   const dialog = page.getByRole('dialog', { name: 'Importar lista' })
-  await dialog.getByLabel('Abrir arquivo').setInputFiles('DevStack.md')
+  await dialog.getByLabel('Abrir arquivo').setInputFiles(DEVSTACK_MD)
   await dialog.getByRole('button', { name: 'Importar 117 cards' }).click()
   await expect(page.getByRole('region', { name: 'Backlog' })).toBeVisible()
 

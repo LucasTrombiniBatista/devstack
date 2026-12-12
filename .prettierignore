@@ -2,9 +2,10 @@ dist
 node_modules
 pnpm-lock.yaml
 DevStack.md
-src/components/ui
-src/index.css
-src-tauri/target
+apps/app/src/components/ui
+apps/app/src/index.css
+apps/app/src-tauri/target
+.next
 playwright-report
 test-results
 video

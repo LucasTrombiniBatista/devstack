@@ -165,6 +165,15 @@ settings:
 importers:
 
   .:
+    devDependencies:
+      oxlint:
+        specifier: ^1.90.0
+        version: 1.93.0
+      prettier:
+        specifier: ^3.9.10
+        version: 3.9.10
+
+  apps/app:
     dependencies:
       '@dnd-kit/core':
         specifier: ^6.3.1
@@ -299,12 +308,6 @@ importers:
       jsdom:
         specifier: ^31.0.0
         version: 31.0.0
-      oxlint:
-        specifier: ^1.90.0
-        version: 1.93.0
-      prettier:
-        specifier: ^3.9.10
-        version: 3.9.10
       typescript:
         specifier: ~7.0.2
         version: 7.0.2
@@ -2927,6 +2930,7 @@ packages:
   postcss-selector-parser@7.2.0:
     resolution: {integrity: sha512-Khh/tERVBn0I1499dvBSHY0pWJloMJWUxDsOBM0CCDPAcVZ10Jl2L1qy1f19uEX22spa8Mv7DCdEQJc0cGwBhQ==}
     engines: {node: '>=4'}
+    deprecated: Double-escapes CSS Modules class names (#362). Use 7.2.1.
 
   postcss@8.5.32:
     resolution: {integrity: sha512-LJlKCCAUFKOuZxipUdYw1NzIITEsPcgyOG9LkvRJvuKj/bRzbuRY0ARXvL0pWGpsZvn8jku+LMep2eU0seHp8g==}

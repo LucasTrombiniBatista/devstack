@@ -1,3 +1,4 @@
+import { DEVSTACK_MD } from './paths'
 import { expect, test, type Page } from '@playwright/test'
 
 /**
@@ -28,7 +29,7 @@ async function importBacklog(page: Page) {
   await page.goto('/#/settings')
   await page.getByRole('button', { name: 'Importar lista' }).click()
   const dialog = page.getByRole('dialog', { name: 'Importar lista' })
-  await dialog.getByLabel('Abrir arquivo').setInputFiles('DevStack.md')
+  await dialog.getByLabel('Abrir arquivo').setInputFiles(DEVSTACK_MD)
   await dialog.getByRole('button', { name: /^Importar \d+ cards$/ }).click()
   await expect(page.getByRole('region', { name: 'Backlog' })).toBeVisible()
 }

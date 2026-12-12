@@ -1,3 +1,4 @@
+import { DEVSTACK_MD } from './paths'
 import { expect, test, type Locator, type Page } from '@playwright/test'
 
 test.use({ locale: 'pt-BR', viewport: { width: 1440, height: 1000 } })
@@ -29,7 +30,7 @@ test('planejar a semana com o backlog importado: arrastar, esticar, mover e ver 
   await page.goto('/#/settings')
   await page.getByRole('button', { name: 'Importar lista' }).click()
   const dialog = page.getByRole('dialog', { name: 'Importar lista' })
-  await dialog.getByLabel('Abrir arquivo').setInputFiles('DevStack.md')
+  await dialog.getByLabel('Abrir arquivo').setInputFiles(DEVSTACK_MD)
   await dialog.getByRole('button', { name: 'Importar 117 cards' }).click()
   await expect(page.getByRole('region', { name: 'Backlog' })).toBeVisible()
   await page.getByRole('link', { name: 'Configurações' }).click()
