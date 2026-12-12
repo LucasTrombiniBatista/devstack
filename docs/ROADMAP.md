@@ -254,6 +254,10 @@ Detalhar cada versão só ao chegar nela, com o aprendizado do uso real.
 
 **Pronto quando:** site com URL pública e pipeline.
 
+### React moderno e Next.js
+
+Monorepo com o app atual em Vite e um site público em Next.js para landing, docs e comunidade. Plano e checkboxes em [`NEXTJS.md`](NEXTJS.md).
+
 ### V2: microsserviços
 
 1. Serviços de planejamento, timer e métricas, integrações e notificações, com gateway, mensageria, Redis e Keycloak.
