@@ -35,6 +35,22 @@ jobs:
           path: apps/app/test-results
           retention-days: 7
 
+  api:
+    # Backend: compila, roda os testes (Testcontainers sobe o Postgres) e monta a imagem.
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/api
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+      - run: ./mvnw -B verify
+      - run: docker build -t devstack-api .
+
   desktop:
     # Compila a casca Rust do app desktop no Windows (a mesma plataforma do instalador).
     runs-on: windows-latest

@@ -1,0 +1,55 @@
+# Configuração da API. Segredos vêm de variáveis de ambiente (o .env da VPS), nunca daqui.
+spring:
+  application:
+    name: devstack-api
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/devstack}
+    username: ${SPRING_DATASOURCE_USERNAME:devstack}
+    password: ${SPRING_DATASOURCE_PASSWORD:devstack}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    locations: classpath:db/migration
+  session:
+    jdbc:
+      # As tabelas da sessão vêm da migração do Flyway, junto com o resto do schema.
+      initialize-schema: never
+    timeout: 30d
+  mvc:
+    problemdetails:
+      enabled: true
+  security:
+    oauth2:
+      client:
+        registration:
+          github:
+            client-id: ${GITHUB_CLIENT_ID:dev-sem-client-id}
+            client-secret: ${GITHUB_CLIENT_SECRET:dev-sem-client-secret}
+            # Só o perfil público; nunca "repo".
+            scope: read:user
+
+server:
+  # O Caddy repassa /api/* sem cortar o prefixo; o callback do GitHub fica em /api/login/oauth2/code/github.
+  servlet:
+    context-path: /api
+    session:
+      cookie:
+        name: DEVSTACK_SESSION
+        http-only: true
+        secure: ${APP_COOKIE_SECURE:true}
+        same-site: lax
+  # Atrás do Caddy e da Cloudflare: usa X-Forwarded-* para montar URLs com https e o domínio certo.
+  forward-headers-strategy: framework
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+app:
+  # Para onde o navegador volta depois do login (o app fica em /app no mesmo domínio).
+  login-success-url: ${APP_LOGIN_SUCCESS_URL:/app/#/comunidade}
+  login-failure-url: ${APP_LOGIN_FAILURE_URL:/app/#/comunidade?erro=login}
