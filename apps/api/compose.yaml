@@ -1,0 +1,14 @@
+# Banco para desenvolvimento local: docker compose up -d (na pasta apps/api).
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: devstack
+      POSTGRES_USER: devstack
+      POSTGRES_PASSWORD: devstack
+    ports: ['5432:5432']
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
