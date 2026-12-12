@@ -16,5 +16,13 @@
     "apps/app/src/components/ui",
     "apps/app/src-tauri",
     "video"
+  ],
+  "overrides": [
+    {
+      "files": ["apps/site/app/**/*.tsx"],
+      "rules": {
+        "react/only-export-components": "off"
+      }
+    }
   ]
 }

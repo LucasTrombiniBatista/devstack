@@ -1,0 +1,21 @@
+@import 'tailwindcss';
+@import '@devstack/ui/theme.css';
+
+/* Os pacotes do monorepo também usam classes do Tailwind. */
+@source '../../../packages';
+
+.prose-changelog h2 {
+  @apply mt-10 text-2xl font-extrabold;
+}
+.prose-changelog h3 {
+  @apply mt-5 text-sm font-bold text-muted-foreground;
+}
+.prose-changelog ul {
+  @apply mt-2 list-disc space-y-1.5 pl-5;
+}
+.prose-changelog a {
+  @apply text-primary underline underline-offset-2;
+}
+.prose-changelog code {
+  @apply rounded bg-muted px-1 font-mono text-[0.9em];
+}
