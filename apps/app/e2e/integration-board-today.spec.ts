@@ -129,13 +129,13 @@ async function readCard(page: Page, titulo: string) {
   }, titulo)
 }
 
-const localToday = () => {
-  const d = new Date()
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
-}
+// O relógio da página fica parado neste instante; "hoje" tem de sair dele, não da data real.
+const NOW = new Date('2026-11-17T10:00:00')
+const localToday = () =>
+  `${NOW.getFullYear()}-${String(NOW.getMonth() + 1).padStart(2, '0')}-${String(NOW.getDate()).padStart(2, '0')}`
 
 test.beforeEach(async ({ page }) => {
-  await page.clock.install({ time: new Date('2026-11-17T10:00:00') })
+  await page.clock.install({ time: NOW })
   await goBoard(page)
 })
 
