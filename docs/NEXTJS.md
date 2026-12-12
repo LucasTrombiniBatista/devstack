@@ -22,21 +22,31 @@ Regras:
 
 - [x] React Compiler no `@vitejs/plugin-react`, medindo o quadro com 1.000 cards antes e depois (avaliado e descartado, ver abaixo)
 - [x] Error Boundaries por rota, junto do `Suspense` que já existe
-- [ ] `useActionState` e `useOptimistic` nos formulários do card e no arrastar
-- [ ] TanStack Query entrando por `src/data/api` (previsto para a V1)
+- [ ] `useActionState` e `useOptimistic` nos formulários do card e no arrastar (adiado para depois da V1)
+- [ ] TanStack Query entrando por `src/data/api` (adiado para depois da V1)
 
 Como ficou:
 
 - React Compiler (via Babel, o caminho estável) medido com o teste de 1.000 cards, 3 rodadas de cada: o arrasto ficou igual (p95 16,7 ms, que é o teto de 60 Hz), a abertura piorou (média de 214 ms para 274 ms) e o pacote principal cresceu de 510 kB para 565 kB. Sem ganho, ficou de fora. Vale medir de novo quando o compilador em Rust (`oxc`) sair do experimental.
+- `useOptimistic`, `useActionState` e TanStack Query só ajudam quando gravar ou ler demora. Hoje tudo é local no Dexie e a tela já reage na hora; entram junto com o sync e a API da V1.
 - `RouteErrorBoundary` em volta de cada tela (dentro da casca e no modo foco): um erro mostra o aviso no lugar da tela, a navegação continua e há "Tentar de novo" e "Recarregar". Trocar de rota limpa o erro.
 
 ### N1: Monorepo
 
-- [ ] `pnpm-workspace.yaml` com `apps/*` e `packages/*`
-- [ ] `packages/core`: tipos, parser do `DevStack.md`, `stats.ts`, `appearance.ts`
-- [ ] `packages/ui`: componentes shadcn e tokens do tema
-- [ ] `packages/i18n`: locales pt-BR e en
-- [ ] CI por workspace
+- [x] `pnpm-workspace.yaml` com `apps/*` e `packages/*`
+- [x] `packages/core`: tipos, parser do `DevStack.md`, `stats.ts`, `appearance.ts`
+- [ ] `packages/ui`: componentes shadcn e tokens do tema (movido para a N2, junto do primeiro app que vai usar)
+- [x] `packages/i18n`: locales pt-BR e en
+- [x] CI por workspace
+
+Como ficou:
+
+- O app mudou para `apps/app` (com `src-tauri`, `e2e` e as configs). `DevStack.md`, `CHANGELOG.md`, docs e as configs de lint e Prettier ficam na raiz.
+- Os comandos da raiz rodam em todos os pacotes (`pnpm -r`); os testes vão um pacote por vez, porque em paralelo a carga derrubava testes de interface por tempo.
+- `@devstack/core` reúne tipos, nome do produto, formatação, leitura de links, parser, agregações do Lobby e aparência, com os testes deles. Os pacotes exportam o TypeScript direto, sem build.
+- `@devstack/i18n` guarda os JSON de pt-BR e en e o teste de paridade das chaves.
+- Os workflows (CI, Site e Release) apontam para `apps/app`; o Release passa `projectPath` ao `tauri-action`.
+- `packages/ui` ficou para a N2: extrair agora seria abstração sem segundo consumidor.
 
 ### N2: Site público (`apps/site`)
 
