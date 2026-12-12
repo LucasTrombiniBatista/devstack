@@ -11,6 +11,12 @@
     "delete": "Delete",
     "loading": "Loading…"
   },
+  "error": {
+    "title": "Something went wrong on this screen",
+    "description": "The rest of the app still works and your data is saved. Try again or reload.",
+    "retry": "Try again",
+    "reload": "Reload"
+  },
   "nav": {
     "lobby": "Lobby",
     "board": "Board",

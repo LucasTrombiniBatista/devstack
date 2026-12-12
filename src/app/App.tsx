@@ -3,6 +3,7 @@ import { HashRouter, Navigate, Route, Routes } from 'react-router'
 import { startApplyingSettings } from '@/app/apply-settings'
 import { AppShell } from '@/app/layout/AppShell'
 import { PageFallback } from '@/app/layout/PageFallback'
+import { RouteErrorBoundary } from '@/app/layout/RouteErrorBoundary'
 import { BoardPage } from '@/features/board/BoardPage'
 import { seedLabels } from '@/app/seed-labels'
 import { useSettings } from '@/app/settings-store'
@@ -51,7 +52,14 @@ export function App() {
             <Route path="settings" element={<SettingsPage />} />
             <Route path="*" element={<Navigate to="/board" replace />} />
           </Route>
-          <Route path="focus/:cardId?" element={<FocusPage />} />
+          <Route
+            path="focus/:cardId?"
+            element={
+              <RouteErrorBoundary>
+                <FocusPage />
+              </RouteErrorBoundary>
+            }
+          />
         </Routes>
       </Suspense>
     </HashRouter>

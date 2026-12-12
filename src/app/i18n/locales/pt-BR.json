@@ -11,6 +11,12 @@
     "delete": "Excluir",
     "loading": "Carregando…"
   },
+  "error": {
+    "title": "Algo deu errado nesta tela",
+    "description": "O resto do app continua funcionando e seus dados estão salvos. Tente de novo ou recarregue.",
+    "retry": "Tentar de novo",
+    "reload": "Recarregar"
+  },
   "nav": {
     "lobby": "Lobby",
     "board": "Quadro",

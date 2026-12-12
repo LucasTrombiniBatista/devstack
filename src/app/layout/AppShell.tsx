@@ -12,6 +12,7 @@ import {
 import { Suspense, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router'
+import { RouteErrorBoundary } from '@/app/layout/RouteErrorBoundary'
 import type { Track } from '@/data/types'
 import { useSettings } from '@/app/settings-store'
 import { useUi } from '@/app/ui-store'
@@ -239,9 +240,11 @@ export function AppShell() {
 
       {/* relative: elementos absolutos (inputs invisíveis) ficam presos à área que rola. */}
       <main className="relative min-h-0 min-w-0 flex-1 overflow-auto">
-        <Suspense fallback={<PageFallback />}>
-          <Outlet />
-        </Suspense>
+        <RouteErrorBoundary key={location.pathname}>
+          <Suspense fallback={<PageFallback />}>
+            <Outlet />
+          </Suspense>
+        </RouteErrorBoundary>
       </main>
 
       <CardSheet />
