@@ -155,7 +155,7 @@ describe('telas', () => {
     await user.click(within(dialog).getByRole('button', { name: 'Salvar' }))
 
     expect(await screen.findByText('Planejado 11h30 de 10h')).toBeInTheDocument()
-    expect(screen.getByRole('alert')).toHaveTextContent('Passou 1h30')
+    expect(await screen.findByRole('alert')).toHaveTextContent('Passou 1h30')
     expect(
       await screen.findByRole('button', { name: /^Curso longo, .* 20:00–22:00$/ }),
     ).toBeVisible()
