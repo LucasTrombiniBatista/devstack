@@ -386,6 +386,17 @@ Regras:
 - LGPD: política de privacidade simples, exportar meus dados, excluir conta (soft delete imediato, purga definitiva em 30 dias), base legal = execução do serviço.
 - Backups criptografados no destino.
 
+## Como ficou (fase Auth, parte web)
+
+- `apps/api`: Java 21, Spring Boot 4.2, PostgreSQL 16, Flyway. Tudo sob `/api` (`server.servlet.context-path`), então o callback é `/api/login/oauth2/code/github`, como na configuração do OAuth App acima.
+- `V1__usuario_e_sessao.sql`: tabela `usuario` e as tabelas do Spring Session JDBC. O resto do schema entra nas fases seguintes, cada uma com sua migração.
+- Login: `oauth2Login()` com escopo `read:user` e PKCE. O `GithubUserService` faz o upsert pelo `github_id` e põe na sessão só o id interno e o login; o token do GitHub é descartado. Conta excluída não volta sozinha ao entrar de novo.
+- Sessão no Postgres, cookie `DEVSTACK_SESSION` (HttpOnly, Secure, SameSite=Lax). CSRF no modo SPA: cookie `XSRF-TOKEN` e cabeçalho `X-XSRF-TOKEN`.
+- Rotas: `GET`/`PATCH /api/me`, `GET /api/auth/csrf`, `POST /api/auth/logout` e `/api/actuator/health`. Erros em Problem Details.
+- `server.forward-headers-strategy: framework`: atrás do Caddy e da Cloudflare, as URLs saem com `https` e o domínio público.
+- Testes com JUnit e Testcontainers (Postgres 16); o CI ganhou o job `api`, que também monta a imagem Docker.
+- Com o site em Next.js (`docs/NEXTJS.md`), o Caddy passa a ter três destinos: `/api/*` para a API, `/app/*` para o app estático e o resto para o site.
+
 ## 7. Fases
 
 1. **VPS base:** servidor endurecido, domínio, Cloudflare, Caddy servindo o site estático, deploy pelo Actions, backups testados.

@@ -244,7 +244,7 @@ Detalhar cada versão só ao chegar nela, com o aprendizado do uso real.
 
 1. Backend Java 21 + Spring Boot + PostgreSQL + Flyway: login só com GitHub (OAuth2), API REST, OpenAPI, comunidade. Plano completo em [`COMMUNITY.md`](COMMUNITY.md):
    - [ ] VPS base: servidor, domínio, Cloudflare, Caddy, deploy pelo Actions, backups
-   - [ ] Login com GitHub na web e no desktop
+   - [ ] Login com GitHub na web e no desktop (web pronto em `apps/api`; falta o desktop e o botão no app)
    - [ ] Perfil público e trilhas compartilhadas
    - [ ] Seguir e feed
    - [ ] Comentários, reações e moderação
